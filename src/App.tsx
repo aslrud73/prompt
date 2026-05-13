@@ -72,10 +72,7 @@ export default function App() {
         // Force update logic:
         // 1. If local prompt doesn't have an expertPrompt but base does -> UPDATE
         // 2. If the local one contains the old signature, replace it with the new one
-        const hasOldSignature = local.prompt.includes("당신은 10년 차")
-          || local.prompt.includes("System:")
-          || (local.expertPrompt?.includes("## [전문가 역할") ?? false)
-          || (local.expertPrompt?.includes("## [System") ?? false);
+        const hasOldSignature = local.prompt.includes("당신은 15년 차 베테랑") || local.prompt.includes("당신은 10년 차") || local.prompt.includes("System:");
         const needsExpertSplit = basePrompt.expertPrompt && !local.expertPrompt;
 
         if (hasOldSignature || needsExpertSplit) {
@@ -602,14 +599,14 @@ export default function App() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2 text-brand-primary">
                           <Sparkles className="w-4 h-4" />
-                          <h4 className="text-xs font-black uppercase tracking-widest">심화형</h4>
+                          <h4 className="text-xs font-black uppercase tracking-widest">전문가형 (Expert)</h4>
                         </div>
                         <button 
                           onClick={() => handleCopy(selectedPrompt.expertPrompt || selectedPrompt.prompt, selectedPrompt.id + "-exp")}
                           className="flex items-center gap-1.5 text-xs font-bold text-white px-3 py-1.5 rounded-lg bg-brand-primary shadow-lg shadow-brand-primary/20 hover:bg-brand-primary/90 transition-all"
                         >
                           {copiedId === selectedPrompt.id + "-exp" ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                          {copiedId === selectedPrompt.id + "-exp" ? "복사완료" : "심화형 복사"}
+                          {copiedId === selectedPrompt.id + "-exp" ? "복사완료" : "전문가형 복사"}
                         </button>
                       </div>
                       <div className="flex-1 bg-slate-900 text-slate-100 rounded-xl p-5 text-[13px] font-mono whitespace-pre-wrap leading-relaxed overflow-y-auto max-h-[300px] md:max-h-none shadow-inner border border-slate-800">
@@ -642,7 +639,7 @@ export default function App() {
                       onClick={() => handleCopy(selectedPrompt.expertPrompt || selectedPrompt.prompt, selectedPrompt.id + "-footer-exp")}
                       className="flex-1 sm:flex-none justify-center px-6 bg-brand-primary text-white py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-brand-primary/95 shadow-xl shadow-brand-primary/20 transition-all"
                     >
-                      심화형 복사
+                      전문가형 복사
                     </button>
                    </div>
                 </div>
@@ -759,7 +756,7 @@ export default function App() {
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-brand-primary uppercase tracking-wider flex items-center gap-2">
-                      <Sparkles className="w-3 h-3" /> 심화형 프롬프트
+                      <Sparkles className="w-3 h-3" /> 전문가용 프롬프트 (High-End)
                     </label>
                     <textarea 
                       className="w-full px-4 py-3 bg-slate-900 border-none rounded-xl outline-none focus:ring-2 focus:ring-brand-primary/50 text-slate-100 font-mono text-sm h-48 resize-none leading-relaxed shadow-inner"
