@@ -1,0 +1,23 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #3b82f6;
+  --color-brand-sidebar: #f8fafc;
+  --radius-xl: 1rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-900 bg-white;
+  }
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-md border border-slate-200 shadow-sm transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply shadow-lg border-brand-primary/30 -translate-y-1;
+}
