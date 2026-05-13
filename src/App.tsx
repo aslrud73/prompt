@@ -72,8 +72,7 @@ export default function App() {
         // Force update logic:
         // 1. If local prompt doesn't have an expertPrompt but base does -> UPDATE
         // 2. If the local one contains the old signature, replace it with the new one
-        const hasOldSignature = local.prompt.includes("당신은 15년 차 베테랑")
-          || local.prompt.includes("당신은 10년 차")
+        const hasOldSignature = local.prompt.includes("당신은 10년 차")
           || local.prompt.includes("System:")
           || (local.expertPrompt?.includes("## [전문가 역할") ?? false)
           || (local.expertPrompt?.includes("## [System") ?? false);
